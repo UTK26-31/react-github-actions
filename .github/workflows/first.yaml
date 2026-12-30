@@ -1,15 +1,11 @@
 
-name: "first workflow"
+name: First Workflow
 
 on: push
 
 jobs:
   first-job:
     runs-on: ubuntu-latest
-
-    defaults:
-      run:
-        working-directory: ./react-github-actions
 
     steps:
       - name: Checkout
@@ -19,11 +15,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: npm
-          cache-dependency-path: react-github-actions/package-lock.json
 
       - name: Install dependencies
-        run: npm ci
+        run: npm install
+        working-directory: ./react-github-actions
 
-      - name: Make React build
+      - name: Build React app
         run: npm run build
+        working-directory: ./react-github-actions
