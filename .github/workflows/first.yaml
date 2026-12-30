@@ -9,6 +9,7 @@ jobs:
               with:
                 node-version: 24
                 cache: npm
+                cache-dependency-path: react-github-actions/package-lock.json
             
             - name: install dependency
               run: npm ci
