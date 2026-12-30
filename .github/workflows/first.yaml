@@ -1,21 +1,17 @@
 
 name: First Workflow
 
-on: 
-    push:
-    pull_request:
-        # branches:
-        #     - main
-        #     - dev
-        #     - qa
+on:
+  push:
+  pull_request:
+    # branches:
+    #   - main
+    #   - dev
+    #   - qa
 
 jobs:
   first-job:
     runs-on: ubuntu-latest
-
-    defaults:
-      run:
-        working-directory: .
 
     steps:
       - name: Checkout
@@ -32,9 +28,9 @@ jobs:
       - name: Build React app
         run: npm run build
 
-      - name: create artifacts
-       uses: actions/upload-artifact@v4
-       with:
-        name: react-build
-        path: dist/
-        retention-days: 7
+      - name: Create artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: react-build
+          path: dist/
+          retention-days: 7
